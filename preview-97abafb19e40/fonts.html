@@ -1,0 +1,54 @@
+---
+layout: null
+sitemap: false
+fonts: [IBM Plex Sans, Geist, Roboto, Figtree, Hanken Grotesk, Archivo, Public Sans, DM Sans]
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Homepage fonts · Drummond B. Fielding</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: wf-geist, sans-serif; padding: 2.5rem 1.5rem; }
+    main { width: min(100%, 74rem); margin: 0 auto; }
+    header, .label { display: flex; align-items: baseline; gap: .8rem; }
+    header { justify-content: space-between; flex-wrap: wrap; margin-bottom: 2rem; }
+    h1 { font-size: 1.375rem; font-weight: 700; letter-spacing: -.035em; }
+    header p, .label { font-size: .875rem; }
+    .samples { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 4rem; }
+    .samples a { color: black; border-top: 1px solid #d7dce4; padding: 1rem 0 1.8rem; }
+    .label { font-weight: 700; margin-bottom: .75rem; }
+    .label span { color: #566475; font-size: .75rem; font-weight: 400; }
+    .label::after { content: "→"; margin-left: auto; color: var(--blue); font-size: 1rem; }
+    .samples a:hover, .samples a:focus { text-decoration: none; }
+    .samples a:hover .label, .samples a:focus .label { text-decoration: underline; color: var(--blue); }
+    em { color: var(--blue); font-style: normal; white-space: nowrap; }
+    @media (max-width: 60rem) {
+      main { max-width: 35rem; }
+      .samples { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Homepage fonts</h1>
+      <p>Choose a sample to try it across the site.</p>
+    </header>
+    <div class="samples">
+      {% for family in page.fonts %}
+      {% assign slug = family | slugify %}
+      <a href="./?font={{ slug }}" aria-label="Preview {{ family }}">
+        <div class="label"><span>0{{ forloop.index }}</span>{{ family }}</div>
+        <p style="font-family: wf-{{ slug }}, sans-serif">My name is <em>Drummond Fielding</em>. I'm currently an assistant professor in <em>physics</em> at <em>NYU</em>. I work on <em>astrophysics</em> with a <em>great team</em>. My published papers are <em>here</em>. I make cool <em>movies</em> of our simulations. Here is my <em>CV</em>.</p>
+      </a>
+      {% endfor %}
+    </div>
+  </main>
+</body>
+</html>
