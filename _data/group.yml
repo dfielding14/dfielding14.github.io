@@ -6,8 +6,8 @@ members:
     role: PhD Student
   - name: Maëlle Magnan
     role: PhD Student
-  - name: Leela Elliott
-    role: Post-bac Researcher
+  - name: Anna Boye
+    role: PhD Student
   - name: Sohum Udani
     role: Undergrad Student
   - name: Tiegan Powell
@@ -18,6 +18,8 @@ former_members:
     url: https://zunyibrt.github.io/
   - name: Nana Ama Darpaah
     role: MS Student
+  - name: Leela Elliott
+    role: Post-bac Researcher
   - name: Lillian Shi
     role: Undergrad Student
 join_copy: I am not currently recruiting new graduate students or funding new postdoctoral positions. I would be happy to host prize postdoctoral fellows with their own fellowship funding. Undergraduate students interested in research are welcome to get in touch.
