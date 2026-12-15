@@ -4,6 +4,7 @@ email: dbf233@nyu.edu
 description: Computational Astrophysicist | Assistant Professor at New York University
 baseurl: ""
 url: "https://dfielding14.github.io"
+cv_download_origin: "https://cv-downloads.relay-8f9602a0.workers.dev"
 
 # Build settings
 markdown: kramdown
@@ -16,8 +17,7 @@ exclude:
   - Gemfile.lock
   - README.md
   - CLAUDE.md
-  - ANALYTICS_QUICKSTART.md
-  - ANALYTICS_SETUP.md
+  - ledger_invites.txt
   - dfielding14.github.io_old/
   - scripts/
   - solfege-flight/README.md

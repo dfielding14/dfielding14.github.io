@@ -15,7 +15,9 @@ section: home
         
         <div class="contact-info">
             {% for link in profile.contact_links %}
-                {% if link.external %}
+                {% if link.url == profile.documents.cv %}
+                    <a href="{% include cv-url.html path=profile.documents.cv %}" rel="noreferrer">{{ link.label }}</a>
+                {% elsif link.external %}
                     <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
                 {% elsif link.url contains 'mailto:' %}
                     <a href="{{ link.url }}">{{ link.label }}</a>

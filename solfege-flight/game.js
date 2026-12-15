@@ -1083,32 +1083,8 @@
           y: round(this.player.y, 1),
           targetLane: this.player.targetLane,
         },
-        detected: this.detected ? {
-          lane: this.detected.lane,
-          name: this.detected.name,
-          centsOff: round(this.detected.centsOff, 1),
-        } : null,
-        calibration: {
-          doFreqHz: round(this.doFreqHz, 2),
-          scaleFreqs: this.scaleFreqs ? this.scaleFreqs.map(f => round(f, 2)) : null,
-          scaleBounds: this.scaleBounds ? this.scaleBounds.map(v => round(v, 2)) : null,
-        },
         obstaclesTotal: this.obstacles.length,
         obstaclesSample,
-        audio: this.audio && this.audio.latest ? {
-          freq: round(this.audio.latest.freq, 2),
-          rms: round(this.audio.latest.rms, 4),
-          clarity: round(this.audio.latest.clarity, 3),
-        } : null,
-        viewport: {
-          w: this.w,
-          h: this.h,
-          staffTop: round(this.staffTop, 1),
-          staffBottom: round(this.staffBottom, 1),
-          laneStep: round(this.laneStep, 2),
-        },
-        page: window.location.href,
-        userAgent: navigator.userAgent,
       };
 
       this._storeReport(report);

@@ -10,14 +10,13 @@ SOURCE_FILES = Dir[
   ROOT.join('solfege-flight/*.html').to_s
 ].sort.freeze
 PUBLISHED_DOCS = %w[
-  ANALYTICS_QUICKSTART.html
-  ANALYTICS_QUICKSTART.md
-  ANALYTICS_SETUP.html
-  ANALYTICS_SETUP.md
+  ledger_invites.txt
   solfege-flight/README.html
 ].freeze
 EXPECTED_OUTPUTS = %w[
   assets/css/new-style.css
+  assets/fonts/Manrope-Variable.woff2
+  assets/fonts/Syne-Variable.woff2
   assets/js/site.js
 ].freeze
 SKIP_PREFIXES = %w[http:// https:// mailto: tel: javascript: #].freeze
@@ -59,12 +58,23 @@ end
 
 published_docs = PUBLISHED_DOCS.select { |path| ROOT.join('_site', path).exist? }
 missing_outputs = EXPECTED_OUTPUTS.reject { |path| ROOT.join('_site', path).exist? }
+external_loads = []
+ROOT.glob('_site/**/*.html').each do |page|
+  html = page.read
+  if html.match?(%r{<(?:script|iframe|img)\b[^>]*\ssrc=["'](?:https?:)?//|fonts\.googleapis\.com|clarity\.ms/|umami\.is/}i)
+    external_loads << page.relative_path_from(ROOT)
+  end
+  html.scan(%r{src="(/images/video-posters/[^"]+)"}) do |(poster)|
+    missing << "#{page.relative_path_from(ROOT)} -> #{poster}" unless ROOT.join('_site', poster.delete_prefix('/')).file?
+  end
+end
 
-if missing.any? || published_docs.any? || missing_outputs.any?
+if missing.any? || published_docs.any? || missing_outputs.any? || external_loads.any?
   warn 'Site validation failed.'
   missing.each { |entry| warn "Missing local reference: #{entry}" }
   published_docs.each { |entry| warn "Unexpected published internal doc: _site/#{entry}" }
   missing_outputs.each { |entry| warn "Missing expected built asset: _site/#{entry}" }
+  external_loads.each { |path| warn "Automatic third-party load: #{path}" }
   exit 1
 end
 

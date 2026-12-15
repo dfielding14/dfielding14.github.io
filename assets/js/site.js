@@ -1,4 +1,21 @@
 (() => {
+  document.querySelectorAll('.video-embed a[data-player]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+
+      event.preventDefault();
+      const player = document.createElement('iframe');
+      player.title = link.dataset.title;
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.src = link.dataset.player;
+      link.replaceWith(player);
+      player.focus({ preventScroll: true });
+    });
+  });
+
   const navToggle = document.querySelector('.nav-toggle');
   const navMenu = document.querySelector('.nav-menu');
   const dropdowns = Array.from(document.querySelectorAll('.dropdown'));

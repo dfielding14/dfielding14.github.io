@@ -791,18 +791,19 @@
   }
 
   class SupabaseLedgerClient {
-    constructor() {
-      if (!window.supabase || typeof window.supabase.createClient !== 'function') {
-        throw new Error('Supabase client did not load.');
-      }
-
-      this.client = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
-    }
-
     async rpc(functionName, args) {
-      const { data, error } = await this.client.rpc(functionName, args);
-      if (error) {
-        throw new Error(error.message);
+      const response = await fetch(`${config.supabaseUrl}/rest/v1/rpc/${functionName}`, {
+        method: 'POST',
+        referrerPolicy: 'no-referrer',
+        headers: {
+          apikey: config.supabaseAnonKey,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(args)
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data?.message || 'The Ledger request failed.');
       }
 
       return data;

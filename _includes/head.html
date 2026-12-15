@@ -1,4 +1,3 @@
-{% assign profile = site.data.site %}
 {% assign canonical_source = page.redirect_to | default: page.url %}
 {% assign canonical_path = canonical_source | replace: 'index.html', '' | replace: '.html', '' %}
 {% assign canonical_url = canonical_path | absolute_url %}
@@ -13,22 +12,7 @@
 <meta http-equiv="refresh" content="0; url={{ page.redirect_to | relative_url }}">
 {% endif %}
 <link rel="canonical" href="{{ canonical_url }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/css/new-style.css' | relative_url }}{% if page.section == 'gof-event' %}?v=20260611b{% endif %}">
+<link rel="stylesheet" href="{{ '/assets/css/new-style.css' | relative_url }}?v=20261215">
 <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}">
 <link rel="icon" type="image/x-icon" href="{{ '/favicon.svg' | relative_url }}">
-<script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
-{% if profile.analytics.umami_website_id %}
-<script defer src="https://cloud.umami.is/script.js" data-website-id="{{ profile.analytics.umami_website_id }}"></script>
-{% endif %}
-{% if profile.analytics.clarity_project_id %}
-<script type="text/javascript">
-  (function(c,l,a,r,i,t,y){
-      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-  })(window, document, "clarity", "script", "{{ profile.analytics.clarity_project_id }}");
-</script>
-{% endif %}
+<script defer src="{{ '/assets/js/site.js' | relative_url }}?v=20261215"></script>

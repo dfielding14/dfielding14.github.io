@@ -1,10 +1,18 @@
+{% assign video_id = include.src | split: '/' | last %}
+{% if include.src contains 'player.vimeo.com' %}
+  {% assign provider = 'Vimeo' %}
+  {% assign watch_url = 'https://vimeo.com/' | append: video_id %}
+  {% assign player_url = include.src | append: '?dnt=1&autoplay=1' %}
+{% else %}
+  {% assign provider = 'YouTube' %}
+  {% assign watch_url = 'https://www.youtube.com/watch?v=' | append: video_id %}
+  {% assign player_url = 'https://www.youtube-nocookie.com/embed/' | append: video_id | append: '?autoplay=1' %}
+{% endif %}
 <div class="video-embed{% if include.class %} {{ include.class }}{% endif %}">
-  <iframe
-    src="{{ include.src }}"
-    title="{{ include.title | escape }}"
-    loading="lazy"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen
-  ></iframe>
+  <a href="{{ watch_url }}" rel="noreferrer" data-player="{{ player_url | escape }}" data-title="{{ include.title | escape }}">
+    <img src="{{ '/images/video-posters/' | append: video_id | append: '.jpg' | relative_url }}" loading="lazy" alt="">
+    <span class="video-play">
+      <span aria-hidden="true">▶</span> Play via {{ provider }}<span class="sr-only"> — {{ include.title | escape }}</span>
+    </span>
+  </a>
 </div>
