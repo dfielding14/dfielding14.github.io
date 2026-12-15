@@ -6,13 +6,16 @@
 @font-face { font-family: wf-archivo; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: wf-public-sans; src: url("fonts/public-sans.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: wf-dm-sans; src: url("fonts/dm-sans.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: wf-fira-sans; src: url("fonts/fira-sans-300.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: wf-fira-sans; src: url("fonts/fira-sans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: wf-fira-sans; src: url("fonts/fira-sans-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 body {
   --blue: #003d91;
   margin: 0;
   background: white;
   color: black;
-  font: 1.125rem/1.5 "GT America", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font: 1.125rem/1.5 wf-fira-sans, "Helvetica Neue", Helvetica, Arial, sans-serif;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
