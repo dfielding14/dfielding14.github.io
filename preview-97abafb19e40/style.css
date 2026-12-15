@@ -1,0 +1,102 @@
+body {
+  --blue: #003d91;
+  margin: 0;
+  background: white;
+  color: black;
+  font: 1.125rem/1.5 "GT America", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  box-sizing: border-box;
+  padding: 3rem 1.5rem 5rem;
+}
+
+main {
+  width: min(100%, 35rem);
+  margin: auto;
+}
+
+.home {
+  display: block;
+  padding: 2.5rem clamp(1.5rem, 50% - 8.75rem, 3.5rem);
+}
+
+.home main {
+  position: relative;
+  max-width: max(17rem, 100svh - 5rem);
+}
+
+.home main > p {
+  margin-top: max(50% + 1.25rem, 50svh - 9.5rem);
+}
+
+.home main:has(#profiles[hidden]) #portrait { display: none; }
+
+#portrait {
+  position: absolute;
+  bottom: calc(100% + 1.25rem);
+  left: 0;
+  width: 50%;
+}
+
+small {
+  position: absolute;
+  top: 1rem;
+  font-size: .75rem;
+  line-height: 1rem;
+  right: 1rem;
+  color: #aaa;
+  font-weight: 300;
+  text-transform: uppercase;
+}
+
+p, dl, dd, h1, h2 { margin: 0; }
+p { text-wrap: pretty; }
+h1, h2 { font-size: 1em; }
+main > :not([hidden]) + * { margin-top: 1.25rem; }
+main > h2, section + section { margin-top: 2rem; }
+h1 + p, h1 + dl, h2 + dl { margin-top: .75rem; }
+
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+a, button {
+  color: var(--blue);
+  text-decoration: none;
+  text-underline-offset: .18em;
+}
+
+a:hover, button:hover, :focus-visible { text-decoration: underline; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.home a, #papers, #profiles { white-space: nowrap; }
+.back { display: inline-block; margin-bottom: .75rem; }
+
+dl {
+  display: grid;
+  grid-template-columns: 21ch auto;
+  row-gap: .4rem;
+}
+
+img:not([hidden]) { display: block; width: 100%; height: auto; }
+.overview { display: block; }
+
+section {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 1.25rem;
+}
+
+section h2 { margin-bottom: .4rem; }
+section > a { align-self: start; }
+
+@media (max-width: 32rem) {
+  dl, section { display: block; }
+  dt:not(:first-child) { margin-top: .7rem; }
+  dd { font-size: .875rem; }
+  section > a { display: block; margin-bottom: 1rem; }
+}
