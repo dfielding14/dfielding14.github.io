@@ -22,13 +22,5 @@ section: cv
         <p class="meta-text">
             Last updated: {{ profile.last_updated.cv }}
         </p>
-        {% if jekyll.environment == 'production' and site.cv_download_origin %}
-        <p class="meta-text">
-            I log the time, CV version, approximate network location, and network operator for requests through the two CV links above.
-            I keep these records on Cloudflare for 90 days and in a private local file indefinitely.
-            To skip this logging, download the <a href="{{ profile.documents.cv | relative_url }}" rel="noreferrer">full CV</a>
-            or the <a href="{{ profile.documents.cv_no_publications | relative_url }}" rel="noreferrer">CV without publications</a> directly.
-        </p>
-        {% endif %}
     </div>
 </section>

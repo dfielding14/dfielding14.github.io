@@ -10,11 +10,18 @@ section: movies
 
 <section class="section">
     <p>
-        You can find many of my movies on
+        You can find more of my movies on
         {% for channel in profile.movie_channels %}
             <a href="{{ channel.url }}" target="_blank" rel="noopener noreferrer">{{ channel.label }}</a>{% unless forloop.last %} and {% endunless %}
-        {% endfor %}.
+        {%- endfor %}.
     </p>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Multiphase Turbulence</h2>
+    <a class="movie-gallery" href="{{ '/multiphase_movies/' | relative_url }}">
+        <span>Explore Volume Renderings&nbsp;<span aria-hidden="true">→</span></span>
+    </a>
 </section>
 
 {% for section in media.sections %}

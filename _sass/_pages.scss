@@ -152,6 +152,50 @@
   }
 }
 
+/* Visualizations */
+.movie-gallery {
+  display: block;
+  padding: 11% 6%;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #050d18 0%, rgba(5, 13, 24, 0.8) 27%, transparent 68%),
+    #050d18 url('../../multiphase_movies/posters/second_light_gold.webp') center 33% / cover;
+}
+
+.movie-gallery > span {
+  display: block;
+  max-width: 8em;
+  color: white;
+  font-family: var(--font-heading);
+  font-size: clamp(1.625rem, 4.5vw, 3rem);
+  line-height: 1.1;
+  text-wrap: balance;
+  font-variation-settings: "wght" 400;
+}
+
+.movie-gallery [aria-hidden] {
+  color: #ffc174;
+}
+
+.movie-gallery::after {
+  display: none;
+}
+
+.movie-gallery:hover > span,
+.movie-gallery:focus-visible > span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+}
+
+@media (max-width: 650px) {
+  .movie-gallery {
+    padding: 12rem 1.25rem 1.5rem;
+    background-image: linear-gradient(transparent 20%, #050d18 75%),
+      url('../../multiphase_movies/posters/second_light_gold.webp');
+    background-position: 70% top;
+  }
+}
+
 /* Custom Animations */
 @keyframes fadeInUp {
   from {

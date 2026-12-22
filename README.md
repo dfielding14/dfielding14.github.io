@@ -49,7 +49,7 @@ When adding a YouTube or Vimeo video to `_data/media.yml` or `_data/talks.yml`, 
 
 ### CV activity
 
-In production the home and CV pages use `cv_download_origin` for the two CV variants. The Cloudflare Worker redirects to the current PDFs on GitHub Pages. The CV page also offers direct links. Development builds, direct PDF URLs, and the publication list bypass the log. Keep the document paths in `_data/site.yml` unchanged for the weekly CV sync.
+In production the home and CV pages use `cv_download_origin` for the two CV variants. The Cloudflare Worker redirects to the current PDFs on GitHub Pages. Development builds, direct PDF URLs, and the publication list bypass the log. Keep the document paths in `_data/site.yml` unchanged for the weekly CV sync.
 
 The private log at `/activity` on the Worker shows requests in Eastern time. Records expire on Cloudflare after 90 days. The application stores the minute, document, approximate city/region/country and network operator. It skips Do Not Track, Global Privacy Control, range requests, and common bots and prefetches. Requests may still include automated previews or repeated clicks.
 
