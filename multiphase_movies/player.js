@@ -1,11 +1,12 @@
 const media = location.protocol === 'file:' ? './media/' : 'https://multiphase-films.relay-8f9602a0.workers.dev/';
+const galleryTitle = document.title.split(' · ')[0];
 const $ = selector => document.querySelector(selector);
 const video = $('video');
 const timeline = $('#timeline');
 const quality = $('#quality');
 const palette = document.querySelectorAll('[data-color]');
 const clock = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
-const poster = film => './posters/' + film.id + '_' + color + '.webp';
+const poster = film => './posters/' + film.id + (film.file ? '' : '_' + color) + '.webp';
 
 let current = 0;
 let film = films[0];
@@ -68,7 +69,7 @@ function updateFile() {
   quality.hidden = !film.large;
   quality.value = large ? 'large' : 'small';
   $('#spec').textContent = size.join(' × ') + ' · ' + film.fps + ' fps';
-  $('#file').href = media + film.id + '_' + color + (large ? '_large' : '') + '.mp4';
+  $('#file').href = media + (film.file || film.id + '_' + color + (large ? '_large' : '') + '.mp4');
   video.poster = poster(film);
   if (video.hasAttribute('src')) loadMovie(video.currentTime, !video.paused);
 }
@@ -88,7 +89,7 @@ function showFilm(index, autoplay = false) {
   $('#error').hidden = true;
   $('#stage').className = film.size[0] === film.size[1] ? 'square' : film.size[1] === 720 ? 'wide' : '';
   $('#title').textContent = film.title;
-  document.title = film.title + ' · Multiphase turbulence';
+  document.title = film.title + ' · ' + galleryTitle;
   $('#description').textContent = film.description;
   $('#counter').textContent = String(index + 1).padStart(2, '0') + ' / ' + films.length;
   $('#duration').textContent = clock(film.seconds);
@@ -121,7 +122,9 @@ function filterFilms(name) {
   });
 }
 
-for (const name of ['All', ...new Set(films.map(item => item.group)), '4K']) {
+const groups = ['All', ...new Set(films.map(item => item.group))];
+if (films.some(item => item.large)) groups.push('4K');
+for (const name of groups) {
   const button = document.createElement('button');
   button.textContent = name === 'All' ? 'All ' + films.length : name;
   button.dataset.group = name;

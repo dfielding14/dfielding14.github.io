@@ -1,0 +1,23 @@
+body { max-width: min(1680px, calc(120dvh + 6.8vw)) }
+.identity svg { width: 42px; stroke-width: 1.6 }
+.legend, .legend span { display: flex; align-items: center; gap: 9px }
+.legend { gap: 20px; font-size: 13px; color: #c0c5cd }
+.legend span::before { content: ""; width: 17px; height: 2px; background: #77c7c8 }
+.legend span:first-child::before { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px #ffab5099 }
+.legend span:last-child::before { height: 8px; border-radius: 2px; background: linear-gradient(115deg, #554e88, #b28ccd, #425e93) }
+#screen:not(:fullscreen) #stage { height: auto; aspect-ratio: 16 / 9 }
+@media (max-width: 1000px), (max-height: 730px) {
+  .legend { display: none }
+  .identity { flex-basis: auto }
+  .identity svg { width: 32px }
+  header { flex-wrap: nowrap; padding: 0 }
+}
+@media (max-width: 540px) {
+  .identity { font-size: 16px; line-height: 1.15 }
+  .identity small { margin-top: 4px }
+  #browse span { display: none }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  body { max-width: none }
+  #screen:not(:fullscreen) #stage { aspect-ratio: auto; height: calc(100dvh - 122px) }
+}
